@@ -41,7 +41,7 @@
         x = 0;
         y = 0;
       };
-      focus-at-startup = true;
+      focus-at-startup = false;
     };
 
     # Noctalias Einstellungsfenster schwebend öffnen statt als Spalte
@@ -66,7 +66,7 @@
       {
         matches = [ { app-id = "^gamescope$"; } ];
         open-fullscreen = true;
-        open-on-output = "HDMI-A-1";
+        open-on-output = "HDMI-A-2";
       }
     ];
     # Erlaubt Fokus-Wechsel aus Benachrichtigungen heraus (laut Noctalia-Doku)

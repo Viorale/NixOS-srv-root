@@ -12,6 +12,7 @@
     ./theme.nix
     ./browser.nix
     ./default-software.nix
+    ./pentesting.nix
   ];
 
   #User wird für nix konfiguriert

@@ -6,7 +6,7 @@
     input.keyboard.xkb.layout = "de";
     input.mouse = {
       accel-profile = "flat"; # "flat" oder "adaptive"
-      accel-speed = -0.4;
+      accel-speed = -0.1;
     };
 
     # --- Verhalten ---

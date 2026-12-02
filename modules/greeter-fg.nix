@@ -10,7 +10,7 @@ let
 
   # Login nur auf HDMI-A-1: HDMI-A-2 vor dem Greeter abschalten
   greeterStart = pkgs.writeShellScript "fggreeter-start" ''
-    ${pkgs.wlr-randr}/bin/wlr-randr --output HDMI-A-2 --off || true
+    ${pkgs.wlr-randr}/bin/wlr-randr --output HDMI-A-1 --off || true
     exec ${fggreeter}/bin/fggreeter \
       --user ryuk \
       --command ${config.programs.niri.package}/bin/niri-session \

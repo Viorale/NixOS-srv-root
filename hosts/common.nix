@@ -11,7 +11,6 @@
     ../modules/network.nix
     ../modules/desktop.nix
     ../modules/fonts.nix
-    ../modules/greeter.nix
 
   ];
 

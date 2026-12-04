@@ -6,6 +6,7 @@
     ../common.nix
     ../../modules/nvidia.nix
     ../../modules/gaming.nix
+    ../../modules/gaming-monitoring.nix
     ../../modules/wireguard.nix
     ../../modules/greeter-fg.nix
   ];

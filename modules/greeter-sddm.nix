@@ -7,7 +7,7 @@ let
   westonIni = (pkgs.formats.ini { }).generate "weston.ini" {
     keyboard.keymap_layout = "de";
     output = {
-      name = "HDMI-A-1"; # ⚠️ ABFRAGE: Anschluss, der AUS sein soll
+      name = "HDMI-A-2";
       mode = "off";
     };
   };

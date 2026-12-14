@@ -8,6 +8,7 @@
     ../../modules/gaming.nix
     ../../modules/gaming-monitoring.nix
     ../../modules/wireguard.nix
+    ../../modules/console-user.nix
     ../../modules/greeter-sddm.nix
   ];
 

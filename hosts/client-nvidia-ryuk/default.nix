@@ -8,7 +8,7 @@
     ../../modules/gaming.nix
     ../../modules/gaming-monitoring.nix
     ../../modules/wireguard.nix
-    ../../modules/greeter-fg.nix
+    ../../modules/greeter-sddm.nix
   ];
 
   networking.hostName = "client-nvidia-ryuk"; # wird in Phase 1b zu "srv-root"

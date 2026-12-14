@@ -47,6 +47,8 @@
     gtk.enable = true; # Cursor auch in GTK-Apps
   };
 
+  catppuccin.obsidian.enable = false;
+  
   # GTK4-/libadwaita-Apps und Portale lesen nur diese Einstellung
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 }

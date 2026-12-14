@@ -81,6 +81,11 @@
         "screenshot-region"
       ];
 
+      "Mod+Shift+G".action.spawn = [
+        "gaming-log"
+        "toggle"
+      ];
+
       # Programme
       "Mod+Return".action.spawn = [ "kitty" ];
 

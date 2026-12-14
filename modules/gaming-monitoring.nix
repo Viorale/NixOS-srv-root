@@ -44,6 +44,8 @@ let
     blacklist=gamescope,steamwebhelper
   '';
 
+  cpuLog = pkgs.callPackage ../pkgs/cpu-log { };
+
   # --- Hotkey-Skript für das GPU-Logging ---
   gamingLog = pkgs.writeShellApplication {
     name = "gaming-log";
@@ -55,23 +57,37 @@ let
     ];
     text = ''
       gpu_dir="${logDir}/gpu"
-      pidfile="''${XDG_RUNTIME_DIR:-/tmp}/gaming-log.pid"
+      cpu_dir="${logDir}/cpu"
+      pidfile="''${XDG_RUNTIME_DIR:-/tmp}/gaming-log.pid"inherit;
 
       is_running() {
-        [[ -f "$pidfile" ]] && kill -0 "$(cat "$pidfile")" 2>/dev/null
+        local pid
+        [[ -f "$pidfile" ]] || return 1
+        read -r pid _ < "$pidfile"
+        kill -0 "$pid" 2>/dev/null
       }
 
       start_log() {
         mkdir -p "$gpu_dir"
         file="$gpu_dir/gpu_$(date +%Y-%m-%d_%H-%M-%S).csv"
 
+        mkdir -p "$gpu_dir" "$cpu_dir"
+        stamp="$(date +%Y-%m-%d_%H-%M-%S)"
+        file="$gpu_dir/gpu_$stamp.csv"
+
         nvidia-smi \
           --query-gpu=timestamp,utilization.gpu,clocks.gr,clocks.mem,temperature.gpu,power.draw,power.limit,fan.speed,memory.used,pstate,clocks_event_reasons.sw_power_cap,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown \
           --format=csv,nounits \
           --loop-ms=500 \
           --filename="$file" >/dev/null 2>&1 &
-        echo $! > "$pidfile"
-        disown
+
+        gpu_pid=$!
+
+        cpu-log "$cpu_dir/cpu_$stamp.csv" >/dev/null 2>&1 &
+        cpu_pid=$!
+
+        echo "$gpu_pid $cpu_pid" > "$pidfile"
+        disown -a
 
         # Markierung im Journal -> später: journalctl -t gaming-log
         logger -t gaming-log "START $file"
@@ -80,7 +96,10 @@ let
       }
 
       stop_log() {
-        kill "$(cat "$pidfile")" 2>/dev/null || true
+        local pids
+        read -ra pids < "$pidfile"
+        kill "''${pids[@]}" 2>/dev/null || true
+
         rm -f "$pidfile"
         logger -t gaming-log "STOP"
         notify-send -a "Gaming-Log" "GPU-Logging gestoppt" "Logs in ${logDir}"
@@ -100,6 +119,8 @@ in
   environment.systemPackages = [
     pkgs.mangohud
     gamingLog
+    pkgs.coreutils
+    cpuLog
   ];
 
   # MangoHud auch innerhalb der Steam-Umgebung (FHS-Container) verfügbar machen
@@ -115,5 +136,6 @@ in
     "d ${logDir}          0755 ${user} users -"
     "d ${logDir}/mangohud 0755 ${user} users -"
     "d ${logDir}/gpu      0755 ${user} users -"
+    "d ${logDir}/cpu      0755 ${user} users -"
   ];
 }

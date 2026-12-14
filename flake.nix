@@ -3,11 +3,12 @@
 
   inputs = {
     # Paketquelle: stabiler Release-Zweig 26.05
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    #    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     #Home Manger wird installiert
     #Home Manager = schreibt Configs. Die Programme dazu kommen aus deiner nixpkgs.
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +24,7 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
